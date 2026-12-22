@@ -109,3 +109,9 @@ a{color:var(--ouro)}
 /* O CELULAR (22/12, medido a 375 pixels): esta regra vinha antes da de 1.180, e perdia para ela; a página saía em duas colunas
    espremidas, uma palavra por linha. Ela fica por último, e no celular o texto vem antes da lista das páginas. */
 @media (max-width:820px){.a-pagina{grid-template-columns:minmax(0,1fr);gap:28px}.a-lateral{position:static;order:2;border-top:1px solid var(--fio);padding-top:20px}.a-comecar,.a-outros{grid-template-columns:1fr}.a-comecar a{border-right:none;border-bottom:1px solid var(--fio)}.a-comecar a:last-child{border-bottom:none}}
+/* A FRASE DO MÓDULO NÃO PARECE ITEM (22/12, ele: "fui clicar achando que era um item"). Ela é itálica, menor e separada por um
+   fio; os itens são links de verdade: dourados, com a setinha na frente, sublinhados ao passar o mouse. */
+.a-cartao p{font-style:italic;font-size:16.5px;color:var(--texto-3);margin:2px 0 12px;padding-bottom:12px;border-bottom:1px solid var(--fio)}
+.a-cartao li a{position:relative;padding:3px 0 3px 18px;color:var(--ouro)}
+.a-cartao li a::before{content:"›";position:absolute;left:2px;top:1px;color:var(--ouro-3);font-size:20px;line-height:1.2}
+.a-cartao li a:hover{text-decoration:underline;text-underline-offset:3px}

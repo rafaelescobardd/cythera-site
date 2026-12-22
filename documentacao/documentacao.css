@@ -1,0 +1,111 @@
+/* A documentação do Cythera no site. Gerado a partir de previas/documentacao (a prévia A, escolhida por ele em 21/12). */
+@font-face{font-family:'Cinzel Decorative';font-weight:400;src:url(../fontes/cinzel-decorative-400.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-weight:400;src:url(../fontes/cormorant-garamond-400.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-weight:400;font-style:italic;src:url(../fontes/cormorant-garamond-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-weight:600;src:url(../fontes/cormorant-garamond-600.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-weight:600;font-style:italic;src:url(../fontes/cormorant-garamond-600-italic.woff2) format('woff2')}
+@font-face{font-family:'Cormorant SC';font-weight:500;src:url(../fontes/cormorant-sc-500.woff2) format('woff2')}
+@font-face{font-family:'Cormorant SC';font-weight:600;src:url(../fontes/cormorant-sc-600.woff2) format('woff2')}
+
+:root{
+  --fundo:#090806; --fundo-2:#100d09; --fundo-3:#17130d; --fio:#2c251b; --fio-2:#4a3d29;
+  --ouro:#e6c88a; --ouro-2:#b9985a; --ouro-3:#927637; --texto:#e9e0cf; --texto-2:#bdb3a1; --texto-3:#aca28d;
+  --titulo:'Cinzel Decorative',serif; --corpo:'Cormorant Garamond',serif; --sc:'Cormorant SC',serif;
+}
+body{margin:0;background:var(--fundo);color:var(--texto);font-family:var(--corpo);font-size:19px;line-height:1.55;}
+a{color:var(--ouro)}
+*{box-sizing:border-box}
+
+
+/* A: a central de ajuda. Busca grande no alto, um cartão por módulo, e a página com a lateral e o "nesta página". */
+.a-topo{text-align:center;padding:54px 20px 36px}
+.a-topo h1{font-family:var(--titulo);font-weight:400;color:var(--ouro);font-size:44px;margin:0 0 6px}
+.a-topo p{margin:0 0 26px;color:var(--texto-2);font-size:21px}
+.busca{position:relative;max-width:640px;margin:0 auto;text-align:left}
+.busca input{width:100%;font:20px var(--corpo);color:var(--texto);background:#120f0b;border:1px solid var(--fio-2);border-radius:999px;padding:13px 22px 13px 50px}
+.busca input:focus{outline:none;border-color:var(--ouro-2);box-shadow:0 0 0 3px rgba(230,200,138,.15)}
+.busca svg.lupa{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--texto-3)}
+.a-larga{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,48px) 70px}
+.a-comecar{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--fio);border-radius:14px;overflow:hidden;margin-bottom:46px;background:var(--fundo-2)}
+.a-comecar a{display:flex;gap:12px;align-items:center;padding:16px 18px;text-decoration:none;color:var(--texto);border-right:1px solid var(--fio)}
+.a-comecar a:last-child{border-right:none}
+.a-comecar a:hover{background:var(--fundo-3)}
+.a-comecar .n{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--ouro-2);color:var(--ouro);display:grid;place-items:center;font-family:var(--titulo);font-size:15px}
+.a-rotulo{font-family:var(--sc);letter-spacing:.08em;color:var(--ouro-2);font-size:17px;margin:0 0 14px}
+.a-modulos{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-bottom:46px}
+.a-cartao{border:1px solid var(--fio);border-radius:14px;padding:18px 20px;background:var(--fundo-2);transition:border-color .2s}
+.a-cartao:hover{border-color:var(--fio-2)}
+.a-cartao h3{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-family:var(--corpo);font-weight:600;font-size:22px;color:var(--texto)}
+.a-cartao h3 svg{color:var(--ouro)}
+.a-cartao p{margin:0 0 10px;color:var(--texto-3);font-size:17.5px;line-height:1.35}
+.a-cartao ul{list-style:none;margin:0;padding:0}
+.a-cartao li a{display:block;padding:2px 0;color:var(--texto-2);text-decoration:none;font-size:17.5px}
+.a-cartao li a:hover{color:var(--ouro)}
+.a-outros{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.a-outros a{display:flex;gap:12px;padding:16px 18px;border:1px solid var(--fio);border-radius:12px;text-decoration:none;color:var(--texto)}
+.a-outros a svg{flex:none;color:var(--ouro-2);margin-top:3px}
+.a-outros b{display:block;font-weight:600}
+.a-outros span{color:var(--texto-3);font-size:17px;line-height:1.3}
+
+/* A página */
+.a-pagina{display:grid;grid-template-columns:240px minmax(0,720px) 180px;gap:40px;max-width:1240px;margin:0 auto;padding:26px clamp(20px,4vw,48px) 80px;justify-content:center}
+.a-lateral{position:sticky;top:60px;align-self:start;font-size:17.5px}
+.a-lateral .busca input{font-size:16px;padding:8px 12px 8px 36px}
+.a-lateral .busca svg.lupa{left:12px}
+.a-lateral h4{margin:18px 0 4px;font-family:var(--sc);font-weight:600;letter-spacing:.06em;color:var(--texto-2);font-size:16.5px}
+.a-lateral a{display:flex;align-items:center;gap:8px;padding:3px 8px;border-radius:6px;color:var(--texto-2);text-decoration:none}
+.a-lateral a.aqui{background:#1f1a12;color:var(--ouro)}
+.a-lateral .sub{padding-left:28px;font-size:16px}
+.migalha{font-size:17px;color:var(--texto-3);margin-bottom:6px}
+.migalha a{color:var(--texto-3);text-decoration:none}
+.a-art h1{font-family:var(--corpo);font-weight:600;font-size:40px;line-height:1.15;margin:0 0 10px;color:var(--texto)}
+.selo{display:inline-block;font:14px var(--sc);letter-spacing:.06em;color:var(--ouro);border:1px solid var(--ouro-3);border-radius:999px;padding:1px 10px;margin-bottom:14px}
+.a-art .frase{font-size:21px;color:var(--texto-2);margin:0 0 8px}
+.a-art h2{font-family:var(--sc);font-weight:600;letter-spacing:.05em;color:var(--ouro-2);font-size:20px;margin:30px 0 10px}
+.passos{list-style:none;margin:0;padding:0;counter-reset:p}
+.passos li{counter-increment:p;position:relative;padding:8px 0 8px 46px;border-left:1px solid var(--fio);margin-left:14px}
+.passos li::before{content:counter(p);position:absolute;left:-15px;top:7px;width:30px;height:30px;border-radius:50%;background:var(--fundo);border:1px solid var(--ouro-2);
+  color:var(--ouro);display:grid;place-items:center;font:15px var(--titulo)}
+.passos li:last-child{border-left-color:transparent}
+.passos b{color:var(--texto)}
+.resultado{border-left:3px solid var(--ouro-2);background:#14110c;padding:12px 16px;border-radius:0 10px 10px 0;margin:18px 0}
+.dica{display:flex;gap:12px;background:#17130d;border:1px solid var(--fio-2);border-radius:12px;padding:14px 16px;margin:18px 0;color:var(--texto-2)}
+.dica b.r{font-family:var(--sc);letter-spacing:.06em;color:var(--ouro);font-weight:600}
+.veja a{display:block;padding:3px 0;text-decoration:none}
+.a-vira{display:flex;justify-content:space-between;gap:16px;margin-top:40px}
+.a-vira a{flex:1;border:1px solid var(--fio);border-radius:12px;padding:12px 16px;text-decoration:none;color:var(--texto)}
+.a-vira a small{display:block;color:var(--texto-3);font:600 15px var(--sc);letter-spacing:.06em}
+.a-vira a:last-child{text-align:right}
+.a-nesta{position:sticky;top:60px;align-self:start;font-size:16px;border-left:1px solid var(--fio);padding-left:16px}
+.a-nesta b{font-family:var(--sc);letter-spacing:.06em;color:var(--texto-2);font-weight:600}
+.a-nesta a{display:block;color:var(--texto-2);text-decoration:none;padding:3px 0}
+
+
+.achados{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:9;background:#17130d;border:1px solid var(--fio-2);border-radius:10px;padding:6px;
+  box-shadow:0 14px 30px rgba(0,0,0,.55)}
+.achados a{display:flex;justify-content:space-between;gap:14px;padding:7px 10px;border-radius:7px;text-decoration:none;color:var(--texto)}
+.achados a:hover,.achados a:focus{background:#2a2319;outline:none}
+.achados small{color:var(--texto-3);font-size:16px;white-space:nowrap}
+.achados p{margin:6px 10px;color:var(--texto-3)}
+
+/* O texto da página, vindo do markdown: os passos em círculo, como na prévia. */
+.corpo p{margin:0 0 14px}
+.corpo > p:first-child{font-size:21px;color:var(--texto-2)}
+.corpo ol{list-style:none;margin:18px 0;padding:0;counter-reset:p}
+.corpo ol>li{counter-increment:p;position:relative;padding:8px 0 8px 46px;border-left:1px solid var(--fio);margin-left:14px}
+.corpo ol>li::before{content:counter(p);position:absolute;left:-15px;top:7px;width:30px;height:30px;border-radius:50%;background:var(--fundo);border:1px solid var(--ouro-2);color:var(--ouro);display:grid;place-items:center;font:15px var(--titulo)}
+.corpo ol>li:last-child{border-left-color:transparent}
+.corpo strong{color:var(--texto);font-weight:600}
+.corpo img{max-width:100%;border:1px solid var(--fio-2);border-radius:10px}
+.corpo .md-chamada{display:block;background:#17130d;border:1px solid var(--fio-2);border-radius:12px;padding:12px 16px;margin:18px 0;color:var(--texto-2)}
+.corpo .md-chamada p{margin:0}
+.corpo .md-chamada-titulo{font:600 16px var(--sc);letter-spacing:.06em;color:var(--ouro);margin-bottom:4px!important}
+.a-lateral h3{margin:18px 0 4px;font-family:var(--sc);font-weight:600;letter-spacing:.06em;color:var(--texto-2);font-size:16.5px}
+.a-lateral h3 a{padding:0;color:inherit}
+.a-cartao h2{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-family:var(--corpo);font-weight:600;font-size:22px;color:var(--texto)}
+.a-cartao h2 svg{color:var(--ouro)}
+.a-modulos{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+@media (max-width:1180px){.a-pagina{grid-template-columns:230px minmax(0,1fr)}.a-nesta{display:none}.a-comecar,.a-outros{grid-template-columns:repeat(2,1fr)}.a-comecar a:nth-child(2){border-right:none}.a-comecar a:nth-child(-n+2){border-bottom:1px solid var(--fio)}}
+/* O CELULAR (22/12, medido a 375 pixels): esta regra vinha antes da de 1.180, e perdia para ela; a página saía em duas colunas
+   espremidas, uma palavra por linha. Ela fica por último, e no celular o texto vem antes da lista das páginas. */
+@media (max-width:820px){.a-pagina{grid-template-columns:minmax(0,1fr);gap:28px}.a-lateral{position:static;order:2;border-top:1px solid var(--fio);padding-top:20px}.a-comecar,.a-outros{grid-template-columns:1fr}.a-comecar a{border-right:none;border-bottom:1px solid var(--fio)}.a-comecar a:last-child{border-bottom:none}}

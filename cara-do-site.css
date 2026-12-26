@@ -1,0 +1,22 @@
+/* A CARA DO CYTHERA NO SITE (25/12): preto, dourado fosco, a Cormorant Firme nos textos e o Po da asa atras.
+   Escrita por `ferramentas/site/vestir.py`, com as mesmas cores da cara nova do app (`src/estilo/cara-nova.css`). */
+@font-face{font-family:'Cormorant Firme';font-weight:100 900;font-display:swap;size-adjust:104%;src:url(fontes/cormorant-firme.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Firme';font-weight:100 900;font-style:italic;font-display:swap;size-adjust:104%;src:url(fontes/cormorant-firme-italic.woff2) format('woff2')}
+html{background:#000;color-scheme:dark}
+body{position:relative;background:none!important}
+/* UM DESENHO SO, PARADO, preso a janela: a pagina corre por cima dele. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(img/po-da-asa.webp) 50% 50%/cover no-repeat;opacity:var(--po,.8);pointer-events:none}
+/* onde se le por muito tempo, ele fica mais fraco */
+body.de-ler{--po:.42}
+h1,h2,h3{font-family:'Cormorant Garamond',Garamond,Georgia,serif}
+/* a letra por cima do po ganha um respiro preto */
+body{text-shadow:0 0 12px #000,0 0 4px #000,0 0 2px #000}
+[style*="background: #a88848"]{text-shadow:none}
+::selection{background:#6f5930;color:#ece9e2}
+/* A VELA: o contorno acende no que esta na mao */
+.peca,.a-cartao,.a-outros a,.a-vira a{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.peca:hover,.peca:focus-visible,.a-cartao:hover,.a-outros a:hover,.a-vira a:hover{border-color:#dcc99f!important;box-shadow:0 0 34px -12px rgba(203,176,122,.55)}
+/* NO CELULAR o alto tem quatro linhas e tapava um quarto da tela ao rolar: ali ele sobe junto com a pagina. */
+@media (max-width:700px){header{position:static!important}}
+/* a luz do alto se desfaz antes do fim da secao, em vez de ser cortada em linha reta */
+#topo .luz{-webkit-mask:linear-gradient(#000 45%,transparent 88%);mask:linear-gradient(#000 45%,transparent 88%)}

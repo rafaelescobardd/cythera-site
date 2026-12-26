@@ -8,22 +8,22 @@
 @font-face{font-family:'Cormorant SC';font-weight:600;src:url(../fontes/cormorant-sc-600.woff2) format('woff2')}
 
 :root{
-  --fundo:#090806; --fundo-2:#100d09; --fundo-3:#17130d; --fio:#2c251b; --fio-2:#4a3d29;
-  --ouro:#e6c88a; --ouro-2:#b9985a; --ouro-3:#927637; --texto:#e9e0cf; --texto-2:#bdb3a1; --texto-3:#aca28d;
-  --titulo:'Cinzel Decorative',serif; --corpo:'Cormorant Garamond',serif; --sc:'Cormorant SC',serif;
+  --fundo:#000000; --fundo-2:#050504; --fundo-3:#0f0e0c; --fio:#3a3120; --fio-2:#6b582f;
+  --ouro:#cbb07a; --ouro-2:#a88848; --ouro-3:#6f5930; --texto:#ece9e2; --texto-2:#d0cbc0; --texto-3:#b4afa4;
+  --titulo:'Cinzel Decorative',serif; --corpo:'Cormorant Firme','Cormorant Garamond',serif; --sc:'Cormorant SC',serif;
 }
-body{margin:0;background:var(--fundo);color:var(--texto);font-family:var(--corpo);font-size:19px;line-height:1.55;}
+body{margin:0;background:none;color:var(--texto);font-family:var(--corpo);font-size:19px;line-height:1.55;}
 a{color:var(--ouro)}
 *{box-sizing:border-box}
 
 
 /* A: a central de ajuda. Busca grande no alto, um cartão por módulo, e a página com a lateral e o "nesta página". */
 .a-topo{text-align:center;padding:54px 20px 36px}
-.a-topo h1{font-family:var(--titulo);font-weight:400;color:var(--ouro);font-size:44px;margin:0 0 6px}
+.a-topo h1{font-family:'Cormorant Garamond',serif;font-weight:400;color:var(--ouro);font-size:54px;line-height:1.1;margin:0 0 6px}
 .a-topo p{margin:0 0 26px;color:var(--texto-2);font-size:21px}
 .busca{position:relative;max-width:640px;margin:0 auto;text-align:left}
-.busca input{width:100%;font:20px var(--corpo);color:var(--texto);background:#120f0b;border:1px solid var(--fio-2);border-radius:999px;padding:13px 22px 13px 50px}
-.busca input:focus{outline:none;border-color:var(--ouro-2);box-shadow:0 0 0 3px rgba(230,200,138,.15)}
+.busca input{width:100%;font:20px var(--corpo);color:var(--texto);background:#0a0a09;border:1px solid var(--fio-2);border-radius:999px;padding:13px 22px 13px 50px}
+.busca input:focus{outline:none;border-color:var(--ouro-2);box-shadow:0 0 0 3px rgba(203,176,122,.15)}
 .busca svg.lupa{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--texto-3)}
 .a-larga{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,48px) 70px}
 .a-comecar{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--fio);border-radius:14px;overflow:hidden;margin-bottom:46px;background:var(--fundo-2)}
@@ -54,7 +54,7 @@ a{color:var(--ouro)}
 .a-lateral .busca svg.lupa{left:12px}
 .a-lateral h4{margin:18px 0 4px;font-family:var(--sc);font-weight:600;letter-spacing:.06em;color:var(--texto-2);font-size:16.5px}
 .a-lateral a{display:flex;align-items:center;gap:8px;padding:3px 8px;border-radius:6px;color:var(--texto-2);text-decoration:none}
-.a-lateral a.aqui{background:#1f1a12;color:var(--ouro)}
+.a-lateral a.aqui{background:#1a1814;color:var(--ouro)}
 .a-lateral .sub{padding-left:28px;font-size:16px}
 .migalha{font-size:17px;color:var(--texto-3);margin-bottom:6px}
 .migalha a{color:var(--texto-3);text-decoration:none}
@@ -68,8 +68,8 @@ a{color:var(--ouro)}
   color:var(--ouro);display:grid;place-items:center;font:15px var(--titulo)}
 .passos li:last-child{border-left-color:transparent}
 .passos b{color:var(--texto)}
-.resultado{border-left:3px solid var(--ouro-2);background:#14110c;padding:12px 16px;border-radius:0 10px 10px 0;margin:18px 0}
-.dica{display:flex;gap:12px;background:#17130d;border:1px solid var(--fio-2);border-radius:12px;padding:14px 16px;margin:18px 0;color:var(--texto-2)}
+.resultado{border-left:3px solid var(--ouro-2);background:#0a0a09;padding:12px 16px;border-radius:0 10px 10px 0;margin:18px 0}
+.dica{display:flex;gap:12px;background:#0f0e0c;border:1px solid var(--fio-2);border-radius:12px;padding:14px 16px;margin:18px 0;color:var(--texto-2)}
 .dica b.r{font-family:var(--sc);letter-spacing:.06em;color:var(--ouro);font-weight:600}
 .veja a{display:block;padding:3px 0;text-decoration:none}
 .a-vira{display:flex;justify-content:space-between;gap:16px;margin-top:40px}
@@ -81,7 +81,7 @@ a{color:var(--ouro)}
 .a-nesta a{display:block;color:var(--texto-2);text-decoration:none;padding:3px 0}
 
 
-.achados{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:9;background:#17130d;border:1px solid var(--fio-2);border-radius:10px;padding:6px;
+.achados{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:9;background:#0f0e0c;border:1px solid var(--fio-2);border-radius:10px;padding:6px;
   box-shadow:0 14px 30px rgba(0,0,0,.55)}
 .achados a{display:flex;justify-content:space-between;gap:14px;padding:7px 10px;border-radius:7px;text-decoration:none;color:var(--texto)}
 .achados a:hover,.achados a:focus{background:#2a2319;outline:none}
@@ -97,7 +97,7 @@ a{color:var(--ouro)}
 .corpo ol>li:last-child{border-left-color:transparent}
 .corpo strong{color:var(--texto);font-weight:600}
 .corpo img{max-width:100%;border:1px solid var(--fio-2);border-radius:10px}
-.corpo .md-chamada{display:block;background:#17130d;border:1px solid var(--fio-2);border-radius:12px;padding:12px 16px;margin:18px 0;color:var(--texto-2)}
+.corpo .md-chamada{display:block;background:#0f0e0c;border:1px solid var(--fio-2);border-radius:12px;padding:12px 16px;margin:18px 0;color:var(--texto-2)}
 .corpo .md-chamada p{margin:0}
 .corpo .md-chamada-titulo{font:600 16px var(--sc);letter-spacing:.06em;color:var(--ouro);margin-bottom:4px!important}
 .a-lateral h3{margin:18px 0 4px;font-family:var(--sc);font-weight:600;letter-spacing:.06em;color:var(--texto-2);font-size:16.5px}

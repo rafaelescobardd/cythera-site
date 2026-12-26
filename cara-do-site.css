@@ -20,3 +20,22 @@ body{text-shadow:0 0 12px #000,0 0 4px #000,0 0 2px #000}
 @media (max-width:700px){header{position:static!important}}
 /* a luz do alto se desfaz antes do fim da secao, em vez de ser cortada em linha reta */
 #topo .luz{-webkit-mask:linear-gradient(#000 45%,transparent 88%);mask:linear-gradient(#000 45%,transparent 88%)}
+
+/* OS BOTOES DE BAIXAR */
+.outros-sistemas { position: relative; margin: 0; font-size: 18px; color: #d0cbc0; }
+.outros-sistemas a { color: #cbb07a; margin-left: 12px; }
+#baixando { display: flex; flex-direction: column; gap: 12px; max-width: 780px; color: #d0cbc0; }
+#baixando p { margin: 0; }
+#baixando a { color: #cbb07a; }
+#baixando strong { color: #ece9e2; font-weight: 600; }
+#baixando .titulo { font-size: 27px; line-height: 1.2; color: #cbb07a; margin-bottom: 6px; }
+#baixando .so-baixando, #baixando .so-celular { display: none; padding: 18px 22px; border: 1px solid #a88848; border-radius: 12px; background: #0a0a09; }
+#baixando[data-estado="baixando"] .so-baixando, #baixando[data-estado="celular"] .so-celular { display: block; }
+#baixando[data-estado="baixando"] .so-parado, #baixando[data-estado="celular"] .so-parado { display: none; }
+.cartao-do-sistema { display: flex; flex-direction: column; gap: 12px; padding: 26px 26px 22px; border: 1px solid #3a3120; border-radius: 14px; background: #050504; }
+.cartao-do-sistema.seu-sistema { order: -1; border-color: #a88848; }
+.baixar-sistema { text-shadow: none; align-self: flex-start; text-decoration: none; padding: 11px 24px; border-radius: 999px; font-size: 19px; font-weight: 600; color: #cbb07a; border: 1px solid #a88848; }
+.baixar-sistema:hover { background: #1a1814; }
+.seu-sistema .baixar-sistema { color: #0b0905; background: #a88848; }
+.seu-sistema .baixar-sistema:hover { background: #cbb07a; }
+.versao-do-sistema { margin: 0; font-size: 17px; line-height: 1.45; color: #b4afa4; }

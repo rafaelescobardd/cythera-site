@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fazer a ficha de outro sistema · Documentação do Cythera</title>
+<meta name="description" content="O seu sistema não está na lista? Dá para escrever a ficha dele num arquivo chamado ficha.json. Você descreve os atributos, as perícias e as contas, e o Cythera desenha a ficha, soma tudo e monta o Construtor. Não precisa saber programar: é preencher uma lista.">
+<link rel="icon" href="../img/icone.svg">
+<link rel="stylesheet" href="documentacao.css">
+<link rel="stylesheet" href="../cara-do-site.css">
+</head>
+<body class="de-ler">
+<header style="position: sticky; top: 0; z-index: 5; background: rgba(0,0,0,0.86); backdrop-filter: blur(6px); border-bottom: 1px solid #2b2417;">
+<div style="max-width: 1400px; margin: 0 auto; padding-top: 12px; padding-bottom: 12px; padding-left: clamp(20px, 5vw, 72px); padding-right: clamp(20px, 5vw, 72px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+<a href="../index.html" aria-label="Cythera, página inicial" style="display: flex; color: #cbb07a;"><svg viewBox="3 5 18 12.5" width="34" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.5v8"/><path d="M12 8.5l-2.2-2.2"/><path d="M12 8.5l2.2-2.2"/><path d="M12 9.5C10.6 6.9 8.2 5.4 6 6.2 3.8 7 3.4 10 4.8 12.2 6 14.1 9 15.4 12 15.5"/><path d="M12 9.5c1.4-2.6 3.8-4.1 6-3.3 2.2.8 2.6 3.8 1.2 6-1.2 1.9-4.2 3.2-7.2 3.3"/></svg></a>
+<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 22px; font-family: 'Cormorant SC', serif; font-weight: 600; font-size: 17px; letter-spacing: 0.06em;">
+<a href="../index.html" style="text-decoration: none; color: #d0cbc0;">início</a>
+<a href="../apoie.html" style="text-decoration: none; color: #d0cbc0;">apoiar</a>
+<a href="../instalar.html" style="text-decoration: none; color: #d0cbc0;">como instalar</a>
+<a href="index.html" style="text-decoration: none; color: #cbb07a;" aria-current="page">ajuda</a>
+<a href="../sobre.html" style="text-decoration: none; color: #d0cbc0;">sobre o criador</a>
+<a href="../outros-projetos.html" style="text-decoration: none; color: #d0cbc0;">outros projetos</a>
+<span style="display: flex; gap: 14px; padding-left: 4px; border-left: 1px solid #3a3120; margin-left: 2px; padding-left: 18px;"><a href="https://www.instagram.com/therafaelescobar/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram" style="display: flex; color: #d0cbc0; "><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg></a><a href="https://discord.gg/R7WKNQZRfd" target="_blank" rel="noopener" aria-label="Discord" title="Discord" style="display: flex; color: #d0cbc0; "><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 5.5c-1.6.3-3 .8-4.2 1.6C2.6 10 2 13.4 2.3 16.8c1.5 1.2 3.2 2 4.9 2.5l1.2-1.9"/><path d="M15.5 5.5c1.6.3 3 .8 4.2 1.6 1.7 2.9 2.3 6.3 2 9.7-1.5 1.2-3.2 2-4.9 2.5l-1.2-1.9"/><path d="M7.2 16.2c3 1.4 6.6 1.4 9.6 0"/><path d="M7.6 7.4c2.9-1 5.9-1 8.8 0"/><circle cx="9" cy="12.6" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="12.6" r="1.2" fill="currentColor" stroke="none"/></svg></a></span>
+<a href="../instalar.html?baixar=1" style="text-decoration: none; color: #0b0905; background: #a88848; padding: 8px 18px; border-radius: 999px; font-weight: 600;">baixar grátis<span aria-hidden="true" style="display: inline-flex; gap: 6px; margin-left: 10px; vertical-align: -0.12em;"><svg width="0.95em" height="0.95em" viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.45 9.75 2.1v9.45H0zM10.95 1.95 24 0v11.4H10.95zM0 12.6h9.75v9.45L0 20.7zM10.95 12.6H24V24l-13.05-1.8z"/></svg><svg width="0.95em" height="0.95em" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 1.5c-2.7 0-4.1 2.2-4.1 5.1 0 1.4-.4 2.5-1.4 3.9C5.3 12.2 4.3 14.3 4.3 16.6c0 1 .3 1.9.8 2.5l-1.4 1.5c-.4.5 0 1.4.7 1.4h4.3c1 .5 2.1.8 3.3.8s2.3-.3 3.3-.8h4.3c.7 0 1.1-.9.7-1.4l-1.4-1.5c.5-.6.8-1.5.8-2.5 0-2.3-1-4.4-2.2-6.1-1-1.4-1.4-2.5-1.4-3.9 0-2.9-1.4-5.1-4.1-5.1zm0 8.2c1.9 0 3.4 2.8 3.4 6.1S13.9 21 12 21s-3.4-1.9-3.4-5.2 1.5-6.1 3.4-6.1zM10.4 4.6a.85.85 0 1 0 0 1.7.85.85 0 0 0 0-1.7zm3.2 0a.85.85 0 1 0 0 1.7.85.85 0 0 0 0-1.7z"/></svg><svg width="0.95em" height="0.95em" viewBox="0 0 24 24" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></span></a>
+</nav>
+</div>
+</header>
+<div class="a-pagina">
+  <nav class="a-lateral" aria-label="Documentação"><div class="busca"><svg class="lupa" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" placeholder="Procurar" aria-label="Procurar na documentação"></div><h3><a href="comecar-instalar.html">Comece aqui</a></h3><h3><a href="biblioteca-entradas-e-pastas.html">Biblioteca</a></h3><h3><a href="editor-escrever-um-livro.html">Editor de texto</a></h3><h3><a href="mural-primeiro-quadro.html">Mural</a></h3><h3><a href="linha-do-tempo-marcar-eventos.html">Linha do tempo</a></h3><h3><a href="calendario-criar-do-zero.html">Calendário</a></h3><h3><a href="arvore-montar-uma-familia.html">Árvore genealógica</a></h3><h3><a href="mapas-seu-mapa.html">Mapas</a></h3><h3><a href="criar-linguas-primeiras-palavras.html">Criar línguas</a></h3><h3>RPG de Mesa</h3><a href="rpg-criar-um-personagem.html" class="sub">Criar um personagem</a><a href="rpg-area-do-mestre.html" class="sub">A Área do Mestre</a><a href="rpg-handouts.html" class="sub">Handouts para os jogadores</a><a href="rpg-ficha-de-outro-sistema.html" class="sub aqui" aria-current="page">Fazer a ficha de outro sistema</a><a href="rpg-palavras-do-ficha-json.html" class="sub">As palavras do ficha.json</a><h3><a href="arquivos-onde-fica.html">Seu mundo e seus arquivos</a></h3><h3><a href="problemas-problemas-comuns.html">Problemas comuns</a></h3></nav>
+  <article class="a-art">
+    <div class="migalha"><a href="index.html">Documentação</a> › RPG de Mesa</div>
+    <h1>Fazer a ficha de outro sistema</h1>
+    
+    <div class="corpo"><p>O seu sistema não está na lista? Dá para escrever a ficha dele num arquivo chamado <code>ficha.json</code>. Você descreve os atributos, as perícias e as contas, e o Cythera desenha a ficha, soma tudo e monta o Construtor. Não precisa saber programar: é preencher uma lista.</p><aside class="md-chamada md-chamada-nota"><p class="md-chamada-titulo">Vem aí um jeito mais fácil</p><p>A <strong>Oficina de fichas</strong> está sendo feita: nela você monta tudo isso clicando, sem escrever arquivo nenhum. O que você fizer agora não se perde, porque a Oficina abre e grava este mesmo arquivo.</p></aside><h2 id="1-criar-o-arquivo">1. Criar o arquivo</h2><ol><li>Em <strong>RPG de Mesa</strong>, abra o <strong>Criador de personagens</strong> e clique em <strong>Criar novo personagem</strong>.</li><li>Embaixo da lista de sistemas, clique em <strong>Abrir a pasta das fichas</strong>. É uma pasta chamada <code>fichas</code>, dentro do seu mundo.</li><li>Crie ali uma pasta com o nome da sua ficha, por exemplo <code>vigias-de-aurenthal</code>.</li><li>Abra o Bloco de Notas, cole a ficha de exemplo do passo 2 e use <strong>Arquivo &gt; Salvar como</strong>. Em <strong>Tipo</strong>, escolha <strong>Todos os arquivos</strong>. Em <strong>Nome</strong>, escreva <code>ficha.json</code>. Salve dentro da pasta que você criou.</li></ol><p>No fim, fica assim:</p><pre><code>O seu mundo/
+  fichas/
+    vigias-de-aurenthal/
+      ficha.json</code></pre><aside class="md-chamada md-chamada-aviso"><p class="md-chamada-titulo">A armadilha mais comum</p><p>O arquivo sair como <code>ficha.json.txt</code>. O Windows esconde o fim do nome, e o Cythera não acha a ficha. Para conferir, no Explorador de Arquivos use <strong>Exibir &gt; Mostrar &gt; Extensões de nomes de arquivo</strong>.</p></aside><h2 id="2-a-ficha-de-exemplo">2. A ficha de exemplo</h2><p>Esta é uma ficha inteira, que funciona do jeito que está. Copie, salve, veja no Cythera, e depois vá trocando pelas coisas do seu sistema.</p><pre><code>{
+  "formato": 1,
+  "id": "vigias-de-aurenthal",
+  "nome": "Vigias de Aurenthal",
+  "versao": "1.0.0",
+  "autor": "Mesa de Aurenthal",
+  "nivelMaximo": 3,
+  "atributos": [
+    { "id": "corpo", "nome": "Corpo", "sigla": "COR" },
+    { "id": "astucia", "nome": "Astúcia", "sigla": "AST" },
+    { "id": "saber", "nome": "Saber", "sigla": "SAB" }
+  ],
+  "graus": [
+    { "id": "leigo", "nome": "Leigo", "sigla": "L", "bonus": "0" },
+    { "id": "treinado", "nome": "Treinado", "sigla": "T", "bonus": "@nivel + 2" },
+    { "id": "mestre", "nome": "Mestre", "sigla": "M", "bonus": "@nivel + 4" }
+  ],
+  "pericias": [
+    { "id": "luta", "nome": "Luta", "atributo": "corpo" },
+    { "id": "furtividade", "nome": "Furtividade", "atributo": "astucia" },
+    { "id": "lingua-velha", "nome": "Língua Velha", "atributo": "saber" }
+  ],
+  "blocos": [
+    { "id": "combate", "nome": "Combate", "coluna": "meio", "desenho": "espada" },
+    { "id": "historia", "nome": "História", "coluna": "direita", "desenho": "pergaminho" }
+  ],
+  "campos": [
+    { "id": "defesa", "nome": "Defesa", "formula": "10 + @atributo.astucia.mod", "bloco": "combate" },
+    { "id": "vida", "nome": "Vida", "tipo": "recurso", "maximo": "20 + @nivel * @atributo.corpo.mod", "jeito": "numero", "bloco": "combate" },
+    { "id": "golpe", "nome": "Golpe", "formula": "1d8 + @atributo.corpo.mod", "bloco": "combate" },
+    { "id": "juramento", "nome": "Juramento", "tipo": "texto-longo", "bloco": "historia" }
+  ],
+  "listas": {
+    "ordens": [
+      {
+        "id": "ordem-da-vela",
+        "nome": "Ordem da Vela",
+        "texto": "Guardam o que foi escrito.",
+        "efeitos": [{ "alvo": "pericia.lingua-velha", "grau": "treinado" }]
+      },
+      {
+        "id": "filhos-da-cinza",
+        "nome": "Filhos da Cinza",
+        "texto": "Andam onde a Ordem não entra.",
+        "efeitos": [{ "alvo": "pericia.furtividade", "grau": "treinado" }]
+      }
+    ]
+  },
+  "origem": [
+    { "id": "ordem", "nome": "Ordem", "de": "ordens", "quantas": 1 }
+  ],
+  "niveis": [
+    { "nivel": 2, "ganhos": [{ "nome": "Vigília", "texto": "Você não dorme em serviço." }] },
+    {
+      "nivel": 3,
+      "escolhas": [
+        {
+          "id": "pericia-nova",
+          "nome": "Nova perícia",
+          "de": "pericias",
+          "quantas": 1,
+          "efeitos": [{ "alvo": "@escolhido", "grau": "treinado" }]
+        }
+      ]
+    }
+  ]
+}</code></pre><h2 id="3-ver-no-cythera">3. Ver no Cythera</h2><p>Volte ao Cythera e clique de novo em <strong>Criar novo personagem</strong>. A sua ficha aparece no alto da lista, com o selo <strong>deste mundo</strong>. Escolha, e o personagem nasce com ela.</p><p>Mudou o arquivo? Salve e volte ao Cythera. Os personagens que já usam a ficha continuam com o que você tinha preenchido.</p><aside class="md-chamada md-chamada-aviso"><p class="md-chamada-titulo">Não troque o "id" da ficha depois</p><p>É por ele que cada personagem sabe qual ficha usa. O <code>nome</code> pode mudar à vontade.</p></aside><h2 id="4-as-regras-do-arquivo">4. As regras do arquivo</h2><p>O Cythera avisa quando uma delas falha, com o número da linha.</p><ul><li>Toda palavra vai entre aspas retas: <code>"nome": "Luta"</code>. Número não precisa de aspas.</li><li><code>{ }</code> guarda uma coisa com as características dela. <code>[ ]</code> guarda uma lista de coisas.</li><li>Uma vírgula separa os itens, e o último da lista não leva vírgula.</li><li>Todo <code>id</code> é um nome curto, sem espaço nem acento: <code>lingua-velha</code>. O acento vai no <code>nome</code>.</li></ul><h2 id="5-trocar-pelas-coisas-do-seu-sistema">5. Trocar pelas coisas do seu sistema</h2><p><strong>Os atributos.</strong> Troque os nomes. O modificador segue a conta de D&amp;D (10 dá +0, 14 dá +2). Se o seu sistema conta de outro jeito, ponha a conta no começo do arquivo, embaixo do <code>nome</code>:</p><pre><code>"modificador": "@valor"</code></pre><p>Com essa linha, o modificador é o próprio número: Corpo 3 soma 3. Nesse caso, diga também onde cada atributo começa e até onde vai, como em <code>"minimo": 0, "padrao": 0, "teto": 5</code>.</p><p><strong>O treino.</strong> Em <code>graus</code>, cada degrau diz quanto soma. O primeiro é o de quem não treinou. O seu sistema não tem perícias? Apague <code>graus</code> e <code>pericias</code>, e também os <code>efeitos</code> e as <code>escolhas</code> que falam delas.</p><p><strong>Os números da ficha.</strong> Em <code>campos</code>, quem tem <code>formula</code> é calculado, e quem tem <code>tipo</code> é preenchido por quem joga. Uma conta com dado, como o Golpe do exemplo, aparece como rolagem.</p><p><strong>As perguntas.</strong> <code>listas</code> guarda as opções (classes, clãs, raças), e <code>origem</code> diz o que o Construtor pergunta. O <code>de</code> aponta para o nome da lista. Os <code>efeitos</code> são o que a opção muda na ficha.</p><p><strong>O que vem com o nível.</strong> Em <code>niveis</code>, <code>ganhos</code> é o que o personagem recebe, e <code>escolhas</code> é o que ele escolhe.</p><p><strong>A arrumação.</strong> Cada item de <code>blocos</code> é uma caixa da ficha, e <code>coluna</code> diz onde ela fica: <code>esquerda</code>, <code>meio</code> ou <code>direita</code>. O <code>bloco</code> de cada campo diz em qual caixa ele mora.</p><h2 id="quando-da-erro">Quando dá erro</h2><p>A ficha com problema aparece apagada na lista, com o motivo escrito embaixo do nome.</p><table><thead><tr><th>O que aparece</th><th>O que aconteceu</th></tr></thead><tbody><tr><td>O arquivo não é um JSON válido</td><td>Falta ou sobra uma vírgula, ou uma aspa não fechou. Olhe a linha indicada e a de cima dela.</td></tr><tr><td>Uma perícia aponta para um atributo que não existe</td><td>O <code>id</code> do atributo está escrito de outro jeito.</td></tr><tr><td>Uma escolha sai de uma lista que não existe</td><td>O <code>de</code> precisa ter o nome exato da lista.</td></tr><tr><td>A ficha não aparece</td><td>O arquivo está com outro nome (<code>ficha.json.txt</code>) ou fora da pasta certa.</td></tr></tbody></table><p>A lista de tudo o que o arquivo aceita está em <strong>As palavras do ficha.json</strong>, a próxima página.</p></div>
+    <nav class="a-vira"><a href="rpg-handouts.html"><small>Anterior</small>Handouts para os jogadores</a><a href="rpg-palavras-do-ficha-json.html"><small>Próxima</small>As palavras do ficha.json</a></nav>
+  </article>
+</div>
+<footer style="border-top: 1px solid #2b2417; padding: 26px 20px 34px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 22px; font-family: 'Cormorant SC', serif; font-weight: 600; font-size: 15px; letter-spacing: 0.06em; color: #9a958a;">
+<span style="font-family: 'Cinzel Decorative', serif; letter-spacing: 0.08em; color: #b4afa4;">CYTHERA</span>
+<span style="display: flex; gap: 14px;"><a href="https://www.instagram.com/therafaelescobar/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram" style="display: flex; color: #d0cbc0; "><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg></a><a href="https://discord.gg/R7WKNQZRfd" target="_blank" rel="noopener" aria-label="Discord" title="Discord" style="display: flex; color: #d0cbc0; "><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 5.5c-1.6.3-3 .8-4.2 1.6C2.6 10 2 13.4 2.3 16.8c1.5 1.2 3.2 2 4.9 2.5l1.2-1.9"/><path d="M15.5 5.5c1.6.3 3 .8 4.2 1.6 1.7 2.9 2.3 6.3 2 9.7-1.5 1.2-3.2 2-4.9 2.5l-1.2-1.9"/><path d="M7.2 16.2c3 1.4 6.6 1.4 9.6 0"/><path d="M7.6 7.4c2.9-1 5.9-1 8.8 0"/><circle cx="9" cy="12.6" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="12.6" r="1.2" fill="currentColor" stroke="none"/></svg></a></span>
+<a href="../instalar.html" style="text-decoration: none; color: #b4afa4;">como instalar</a>
+<a href="../sobre.html" style="text-decoration: none; color: #b4afa4;">sobre o criador</a>
+<a href="../outros-projetos.html" style="text-decoration: none; color: #b4afa4;">outros projetos</a>
+<a href="../creditos.html" style="text-decoration: none; color: #b4afa4;">créditos</a>
+</footer>
+<script src="../baixar.js"></script>
+<script src="busca.js"></script>
+</body>
+</html>

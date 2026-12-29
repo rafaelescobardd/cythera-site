@@ -115,3 +115,14 @@ a{color:var(--ouro)}
 .a-cartao li a{position:relative;padding:3px 0 3px 18px;color:var(--ouro)}
 .a-cartao li a::before{content:"›";position:absolute;left:2px;top:1px;color:var(--ouro-3);font-size:20px;line-height:1.2}
 .a-cartao li a:hover{text-decoration:underline;text-underline-offset:3px}
+/* OS TRECHOS DE ARQUIVO E AS TABELAS (29/12, o guia do ficha.json): o que é comprido rola dentro da caixa, e nunca alarga a página. */
+.corpo pre{margin:8px 0 18px;padding:14px 16px;max-height:560px;overflow:auto;border:1px solid var(--fio);border-radius:12px;background:var(--fundo-3);font:14.5px/1.55 ui-monospace,Consolas,monospace;white-space:pre}
+.corpo code{font:.8em ui-monospace,Consolas,monospace;color:var(--ouro);overflow-wrap:anywhere}
+.corpo pre code{font:inherit;color:var(--texto-2);overflow-wrap:normal}
+.corpo table{width:100%;border-collapse:collapse;margin:10px 0 20px}
+.corpo th,.corpo td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1px solid var(--fio)}
+.corpo th{color:var(--ouro);font-weight:600}
+.corpo ul{margin:0 0 16px;padding-left:22px}
+.corpo li{margin:4px 0}
+.copiar{display:block;margin:14px 0 6px auto;padding:6px 16px;border:1px solid var(--ouro-2);border-radius:8px;background:none;color:var(--texto);font:600 17px var(--corpo);cursor:pointer}
+.copiar:hover{background:var(--fundo-3);color:var(--ouro)}

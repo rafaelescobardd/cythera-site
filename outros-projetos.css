@@ -1,0 +1,53 @@
+/* A pagina Outros Projetos (29/12). As cores e as letras sao as do site. */
+.ed-alto,.ed-faz,.ed-instalar{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,72px)}
+.ed-alto{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,5vw,84px);align-items:center;padding-top:clamp(44px,5vw,76px);padding-bottom:clamp(56px,7vw,110px)}
+.ed-alto h1{margin:0 0 20px;font-size:clamp(42px,4.8vw,68px);line-height:1.04;font-weight:400}
+.ed-texto>p{margin:0;max-width:31em;color:#d0cbc0}
+.ed-baixar{margin-top:34px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.ed-marca{margin:0;display:flex;align-items:center;gap:20px;font-weight:400}
+.ed-marca>img{border-radius:20px;flex:none}
+.ed-nome{display:inline-flex;align-items:flex-end;font:400 clamp(34px,3.7vw,50px)/1 'Cinzel Decorative',serif;color:#cbb07a;position:relative}
+.ed-lamina{height:1.7em;width:.6em;margin:0 -.02em -.36em -.08em;overflow:visible}
+.ed-nome i{font:italic 400 .74em/1 'Cormorant Garamond',Georgia,serif;color:#ece9e2;margin:0 0 .56em -.1em}
+.ed-botao{display:inline-flex;align-items:center;gap:12px;padding:15px 32px;border-radius:999px;font-size:23px;font-weight:600;line-height:1.2;text-decoration:none;color:#0b0905;background:linear-gradient(#dcc393,#a88848);text-shadow:none;box-shadow:0 0 44px -14px rgba(203,176,122,.7);transition:box-shadow .2s,filter .2s}
+.ed-botao:hover,.ed-botao:focus-visible{color:#0b0905;filter:brightness(1.1);box-shadow:0 0 54px -8px rgba(203,176,122,.8)}
+.ed-botao:focus-visible{outline:2px solid #ece9e2;outline-offset:3px}
+.ed-miudo{margin:0;font-size:18px;color:#b4afa4}
+.ed-celulares{position:relative;height:clamp(480px,54vw,740px)}
+.ed-celulares::before{content:"";position:absolute;inset:4% -8%;background:radial-gradient(closest-side,rgba(203,176,122,.2),transparent)}
+.ed-cel{display:block;height:auto;border-radius:34px;border:7px solid #15130f;outline:1px solid #6b582f;box-shadow:0 30px 70px -20px #000;background:#000;box-sizing:border-box}
+.ed-celulares .ed-cel{position:absolute;top:50%;height:100%;width:auto}
+.ed-frente{right:4%;transform:translateY(-50%)}
+.ed-tras{right:43%;transform:translateY(-46%) scale(.86) rotate(-5deg);filter:brightness(.68)}
+.ed-faz h2,.ed-instalar h2{margin:0 0 28px;font-size:clamp(32px,3.2vw,46px);font-weight:400;line-height:1.1}
+.ed-grade{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid #3a3120}
+.ed-grade div{padding:24px 22px 26px;display:flex;flex-direction:column;gap:6px;border-left:1px solid #2b2417}
+.ed-grade div:first-child{border-left:0;padding-left:0}
+.ed-grade b{font:400 clamp(38px,3.6vw,52px)/1 'Cinzel Decorative',serif;color:#cbb07a}
+.ed-grade span{font-size:19px;line-height:1.35;color:#d0cbc0}
+.ed-dupla{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(32px,6vw,92px);align-items:center;padding:56px 0 clamp(56px,7vw,100px)}
+.ed-dupla .ed-cel{width:100%}
+.ed-dupla ul{list-style:none;margin:0;padding:0}
+.ed-dupla li{padding:14px 0;border-bottom:1px solid #2b2417;color:#d0cbc0}
+.ed-dupla li:last-child{border-bottom:0}
+.ed-dupla li b,.ed-instalar li b{color:#ece9e2;font-weight:600}
+.ed-instalar{padding-bottom:clamp(60px,7vw,110px);display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(32px,6vw,92px);align-items:center}
+.ed-instalar h2,.ed-nota,.ed-instalar .ed-botao{grid-column:1/-1}
+.ed-instalar .ed-botao{justify-self:start}
+.ed-instalar ol{margin:0;padding:0;list-style:none;counter-reset:p}
+.ed-instalar li{counter-increment:p;position:relative;padding:11px 0 11px 54px;color:#d0cbc0}
+.ed-instalar li::before{content:counter(p);position:absolute;left:0;top:7px;font:400 36px/1.1 'Cinzel Decorative',serif;color:#a88848}
+.ed-qr{background:#ece9e2;padding:12px;border-radius:14px}
+.ed-nota{margin:26px 0;max-width:46em;font-size:19px;color:#b4afa4}
+@media (max-width:900px){
+.ed-alto{grid-template-columns:minmax(0,1fr)}
+.ed-celulares{height:auto;aspect-ratio:1/1.32;max-width:480px;width:100%;margin:0 auto}
+.ed-grade{grid-template-columns:1fr 1fr}.ed-grade div:nth-child(odd){border-left:0;padding-left:0}.ed-grade div:nth-child(n+3){border-top:1px solid #2b2417}
+.ed-dupla{grid-template-columns:minmax(0,1fr)}.ed-dupla .ed-cel{width:min(280px,76vw);margin:0 auto}
+.ed-instalar{grid-template-columns:minmax(0,1fr)}.ed-qr,.ed-so-pc{display:none}
+.ed-marca>img{width:58px;height:58px;border-radius:16px}.ed-marca{gap:14px}
+}
+/* onde ha texto corrido, o po da asa fica mais fraco, como nas outras paginas de ler */
+body:has(.ed-alto){--po:.55}
+.ed-marca>img{box-shadow:0 0 0 1px #6b582f}
+.ed-marca{margin-bottom:8px}

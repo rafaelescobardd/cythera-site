@@ -5,9 +5,11 @@
 html{background:#000;color-scheme:dark}
 body{position:relative;background:none!important}
 /* UM DESENHO SO, PARADO, preso a janela: a pagina corre por cima dele. */
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(img/po-da-asa.webp) 50% 50%/cover no-repeat;opacity:var(--po,.8);pointer-events:none}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(img/mariposa.webp) 80% 50%/cover no-repeat;opacity:var(--po,.8);pointer-events:none}
 /* onde se le por muito tempo, ele fica mais fraco */
 body.de-ler{--po:.42}
+/* no telefone ela fica atras do titulo, e por isso mais fraca */
+@media (max-width:700px){body{--po:.55}body.de-ler{--po:.36}}
 h1,h2,h3{font-family:'Cormorant Garamond',Garamond,Georgia,serif}
 /* a letra por cima do po ganha um respiro preto */
 body{text-shadow:0 0 12px #000,0 0 4px #000,0 0 2px #000}

@@ -9,9 +9,6 @@
 .ed-nome{display:inline-flex;align-items:flex-end;font:400 clamp(34px,3.7vw,50px)/1 'Cinzel Decorative',serif;color:#cbb07a;position:relative}
 .ed-lamina{height:1.7em;width:.6em;margin:0 -.02em -.36em -.08em;overflow:visible}
 .ed-nome i{font:italic 400 .74em/1 'Cormorant Garamond',Georgia,serif;color:#ece9e2;margin:0 0 .56em -.1em}
-.ed-botao{display:inline-flex;align-items:center;gap:12px;padding:15px 32px;border-radius:999px;font-size:23px;font-weight:600;line-height:1.2;text-decoration:none;color:#0b0905;background:linear-gradient(#dcc393,#a88848);text-shadow:none;box-shadow:0 0 44px -14px rgba(203,176,122,.7);transition:box-shadow .2s,filter .2s}
-.ed-botao:hover,.ed-botao:focus-visible{color:#0b0905;filter:brightness(1.1);box-shadow:0 0 54px -8px rgba(203,176,122,.8)}
-.ed-botao:focus-visible{outline:2px solid #ece9e2;outline-offset:3px}
 .ed-miudo{margin:0;font-size:18px;color:#b4afa4}
 .ed-celulares{position:relative;height:clamp(480px,54vw,740px)}
 .ed-celulares::before{content:"";position:absolute;inset:4% -8%;background:radial-gradient(closest-side,rgba(203,176,122,.2),transparent)}
